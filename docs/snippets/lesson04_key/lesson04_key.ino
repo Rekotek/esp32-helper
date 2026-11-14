@@ -13,7 +13,7 @@ bool lampOn = false;
 bool useRgb = false;
 bool wasTouched = false;
 bool longDone = false;
-unsigned long touchStart = 0;
+unsigned long touchBeganAt = 0;
 unsigned long brightSince = 0;
 
 void setup() {
@@ -35,10 +35,10 @@ void loop() {
 void handleTouch() {
   bool touched = isTouched();
   if (touched && !wasTouched) {
-    touchStart = millis();
+    touchBeganAt = millis();
     longDone = false;
   }
-  if (touched && !longDone && millis() - touchStart > LONG_TOUCH_MS) {
+  if (touched && !longDone && millis() - touchBeganAt > LONG_TOUCH_MS) {
     useRgb = !useRgb;  // long touch: change the lamp
     longDone = true;
   }
