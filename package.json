@@ -1,0 +1,16 @@
+{
+  "name": "esp32-pod-rukoy",
+  "version": "1.0.0",
+  "description": "Справочник по ESP32-S3 SuperMini и курсу «ESP32-S3 на практике»",
+  "scripts": {
+    "docs:dev": "vitepress dev docs",
+    "docs:build": "vitepress build docs",
+    "docs:preview": "vitepress preview docs",
+    "test:sketches": "sh test/compile.sh"
+  },
+  "devDependencies": {
+    "vitepress": "^1.6.4"
+  },
+  "private": true,
+  "type": "module"
+}

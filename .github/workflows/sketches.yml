@@ -1,0 +1,24 @@
+name: sketches
+
+on:
+  push:
+    paths: ['docs/snippets/**', 'test/compile.sh', '.github/workflows/sketches.yml']
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: arduino/setup-arduino-cli@v2
+      - name: Core and libraries
+        run: |
+          arduino-cli config init
+          arduino-cli config add board_manager.additional_urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
+          arduino-cli core update-index
+          arduino-cli core install esp32:esp32@3.3.12
+          arduino-cli lib install GyverOLED MD_MAX72XX "Adafruit AHTX0" "Adafruit BMP280 Library" ESP32Servo
+          arduino-cli lib list
+      - name: Compile all sketches
+        run: sh test/compile.sh

@@ -1,0 +1,10 @@
+{
+  "buildCommand": "npm run docs:build",
+  "outputDirectory": "docs/.vitepress/dist",
+  "installCommand": "npm install",
+  "cleanUrls": true,
+  "redirects": [
+    { "source": "/errors", "destination": "/help/errors", "permanent": true },
+    { "source": "/pinout", "destination": "/board/pinout", "permanent": true }
+  ]
+}

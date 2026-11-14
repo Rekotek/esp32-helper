@@ -1,0 +1,110 @@
+/* Цвета курсов: синий = ПЛИС, оранжевый = микроконтроллер */
+:root {
+  --vp-c-brand-1: #b85f1c;
+  --vp-c-brand-2: #c96d27;
+  --vp-c-brand-3: #d9772b;
+  --vp-c-brand-soft: rgba(217, 119, 43, 0.14);
+  --vp-home-hero-name-color: #b85f1c;
+  --pin-free: #2e8b57;
+  --pin-caution: #d9a32b;
+  --pin-busy: #c0392b;
+  --pin-na: #8a8f98;
+}
+.dark {
+  --vp-c-brand-1: #f0a35e;
+  --vp-c-brand-2: #e8914a;
+  --vp-c-brand-3: #d9772b;
+  --vp-c-brand-soft: rgba(240, 163, 94, 0.16);
+  --vp-home-hero-name-color: #f0a35e;
+}
+
+/* Клавиши */
+.vp-doc kbd {
+  display: inline-block;
+  min-width: 1.6em;
+  padding: 0.1em 0.45em;
+  font-family: var(--vp-font-family-base);
+  font-size: 0.85em;
+  line-height: 1.4;
+  text-align: center;
+  color: var(--vp-c-text-1);
+  background: var(--vp-c-bg-soft);
+  border: 1px solid var(--vp-c-divider);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  white-space: nowrap;
+}
+
+/* Код без лигатур: <= и != видно как есть */
+.vp-doc div[class*='language-'] code,
+.vp-doc :not(pre) > code {
+  font-variant-ligatures: none;
+}
+
+/* Первая колонка таблиц не ломается по буквам */
+.vp-doc table td:first-child {
+  min-width: 6.5em;
+}
+
+/* Страница распиновки: на всю ширину, без правого оглавления */
+.pinout-page .VPDoc.has-sidebar .container,
+.pinout-page .VPDoc .content-container {
+  max-width: 100% !important;
+}
+.pinout-page .VPDoc .content {
+  max-width: 1240px;
+}
+
+/* Калькуляторы */
+.calc { border: 1px solid var(--vp-c-divider); border-radius: 10px; padding: 16px; margin: 16px 0 24px; background: var(--vp-c-bg-soft); }
+.calc-row { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: flex-end; }
+.calc-row label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: var(--vp-c-text-2); }
+.calc-row input[type=number], .calc-row input[type=text], .calc-row select {
+  font: 15px var(--vp-font-family-mono); padding: 6px 8px; min-width: 150px;
+  border: 1px solid var(--vp-c-divider); border-radius: 6px; background: var(--vp-c-bg); color: var(--vp-c-text-1);
+}
+.calc-row .calc-check { flex-direction: row; align-items: center; gap: 8px; max-width: 520px; }
+.calc-out table { margin: 14px 0 8px; display: table; width: 100%; }
+.calc-out td, .calc-out th { padding: 6px 10px; }
+.calc-out tr.sel td { background: var(--vp-c-brand-soft); }
+.calc-out tr[data-r=row] { cursor: pointer; }
+.calc .ok { color: #2e8b57; }
+.calc .warn { color: #b7791f; }
+.calc .bad, .calc-err { color: #c0392b; }
+.calc-note { font-size: 14px; color: var(--vp-c-text-2); }
+.calc pre { margin: 0; }
+
+/* Чек-лист: квадратик вместо точки */
+.vp-doc .checklist ul { list-style: none; padding-left: 4px; }
+.vp-doc .checklist li { padding-left: 1.6em; text-indent: -1.6em; }
+
+/* Шпаргалка A4 */
+.sheet-actions { display: flex; gap: 10px; flex-wrap: wrap; margin: 16px 0; }
+.vp-doc a.sheet-btn { display: inline-block; padding: 8px 16px; border-radius: 20px; border: 1px solid var(--vp-c-brand-1); font-weight: 600; text-decoration: none; color: var(--vp-c-brand-1); }
+.vp-doc a.sheet-btn.primary { background: var(--vp-button-brand-bg); border-color: var(--vp-button-brand-border); color: var(--vp-button-brand-text); }
+.vp-doc a.sheet-btn:hover { opacity: .85; }
+.sheet-preview img { width: 100%; max-width: 560px; height: auto; border: 1px solid var(--vp-c-divider); border-radius: 6px; box-shadow: 0 2px 12px rgba(0,0,0,.12); }
+
+/* Карта выводов */
+.st { display: inline-block; font: 600 12px var(--vp-font-family-mono); padding: 1px 8px; border-radius: 10px; color: #fff; white-space: nowrap; }
+.st-free { background: var(--pin-free); }
+.st-caution { background: var(--pin-caution); color: #1b1b1b; }
+.st-busy { background: var(--pin-busy); }
+.st-na { background: var(--pin-na); }
+.pm-toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 14px 0; }
+.pm-seg { display: inline-flex; border: 1px solid var(--vp-c-divider); border-radius: 8px; overflow: hidden; flex-wrap: wrap; }
+.pm-seg button { padding: 6px 14px; font-size: 14px; border-right: 1px solid var(--vp-c-divider); background: var(--vp-c-bg); }
+.pm-seg button:last-child { border-right: 0; }
+.pm-seg button.on { background: var(--vp-c-brand-1); color: #fff; font-weight: 600; }
+.pm-toolbar input[type=search] { font: 15px var(--vp-font-family-base); padding: 6px 10px; min-width: 240px; border: 1px solid var(--vp-c-divider); border-radius: 6px; background: var(--vp-c-bg); }
+.pm-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.pm-chips label { display: inline-flex; gap: 5px; align-items: center; background: var(--vp-c-bg-soft); border: 1px solid var(--vp-c-divider); border-radius: 14px; padding: 3px 10px; font-size: 13px; cursor: pointer; }
+.pm-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(58px, 1fr)); gap: 6px; margin: 12px 0 20px; }
+.pm-grid button { font: 600 15px var(--vp-font-family-mono); padding: 8px 0; border: 1px solid var(--vp-c-divider); border-top: 4px solid var(--pin-na); border-radius: 6px; background: var(--vp-c-bg-soft); }
+.pm-grid button.free { border-top-color: var(--pin-free); }
+.pm-grid button.caution { border-top-color: var(--pin-caution); }
+.pm-grid button.busy { border-top-color: var(--pin-busy); }
+.pm-grid button.na { opacity: .45; }
+.pm-grid button.sel { outline: 2px solid var(--vp-c-brand-1); }
+.pm-detail { background: var(--vp-c-bg-soft); border: 1px solid var(--vp-c-divider); border-radius: 10px; padding: 14px 16px; margin: 10px 0 20px; }
+.pm-detail h4 { margin: 0 0 6px; font: 700 18px var(--vp-font-family-mono); }
