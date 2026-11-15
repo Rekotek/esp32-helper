@@ -12,7 +12,7 @@
 
 MD_MAX72XX mx(MD_MAX72XX::GENERIC_HW, DATA_PIN, CLK_PIN, CS_PIN, 1);
 
-// A square that grows from the middle and shrinks back
+// A square that grows from the middle, then starts again
 byte frames[4][8] = {
   {0b00000000, 0b00000000, 0b00000000, 0b00011000, 0b00011000, 0b00000000, 0b00000000, 0b00000000},
   {0b00000000, 0b00000000, 0b00111100, 0b00100100, 0b00100100, 0b00111100, 0b00000000, 0b00000000},
@@ -57,7 +57,7 @@ void loop() {
     if (b && !wasB && dotRow < 7) {
       dotRow++;
     }
-    int dotCol = map(analogRead(POT), 0, 4095, 0, 7);
+    int dotCol = map(analogRead(POT), 0, 4096, 0, 8);  // 0..7, every column gets an equal part of the knob
     mx.clear();
     mx.setPoint(dotRow, dotCol, true);
   } else if (millis() - lastFrame > FRAME_MS) {
