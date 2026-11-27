@@ -51,6 +51,13 @@ void setup() {
 }
 
 void loop() {
+  // The explosion is checked before the buttons: then timeLeft can never go negative
+  if (hasPotato && millis() - gotAt >= timeLeftAtGet) {
+    hasPotato = false;
+    sendMessage(CMD_BOOM, 0, 0);
+    drawPicture(boom);
+  }
+
   bool a = digitalRead(BTN_A) == LOW;
   bool b = digitalRead(BTN_B) == LOW;
 
@@ -62,12 +69,6 @@ void loop() {
   }
   wasA = a;
   wasB = b;
-
-  if (hasPotato && millis() - gotAt >= timeLeftAtGet) {
-    hasPotato = false;
-    sendMessage(CMD_BOOM, 0, 0);
-    drawPicture(boom);
-  }
 
   if (gotMessage) {
     gotMessage = false;
