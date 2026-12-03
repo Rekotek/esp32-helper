@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BLE-пульт · урок 29</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0 auto; padding: 16px; max-width: 480px; background: #F7F5EF; color: #14213D; text-align: center; }
+  h1 { font-size: 26px; margin: 8px 0 4px; }
+  #msg { min-height: 48px; font-size: 18px; }
+  button { font-size: 20px; padding: 12px 18px; margin: 6px; border: 0; border-radius: 10px; background: #2F6FB0; color: #fff; }
+  button.second { background: #D9772B; }
+  button:disabled { background: #9aa5b5; }
+  .joint { background: #fff; border-radius: 12px; padding: 10px 12px; margin: 12px 0; }
+  .joint p { margin: 4px 0; font-size: 20px; }
+  input[type=range] { width: 100%; height: 40px; }
+  #raw { color: #6b7280; font-family: ui-monospace, monospace; font-size: 15px; }
+</style>
+</head>
+<body>
+<h1>BLE-пульт</h1>
+<p id="msg">Включи Bluetooth, нажми «Подключить» и выбери свою плату BLE-N</p>
+<button id="connect" onclick="connect()">Подключить</button>
+<div id="joints"></div>
+<p id="gate" hidden>
+  <button onclick="moveFirst('max')">Открыть</button>
+  <button class="second" onclick="moveFirst('min')">Закрыть</button>
+</p>
+<p id="raw"></p>
+<script>
+const SERVICE = '6c75e5a0-2b8f-4c1e-9d3a-5f0e3c2b1a00';
+const ANGLE   = '6c75e5a0-2b8f-4c1e-9d3a-5f0e3c2b1a04';
+const STATE   = '6c75e5a0-2b8f-4c1e-9d3a-5f0e3c2b1a05';
+const LIMITS  = '6c75e5a0-2b8f-4c1e-9d3a-5f0e3c2b1a07';
+const NAMES = ['Шлагбаум / плечо', 'Основание'];
+
+let angleChr = null;   // where we write the angles
+let sliders = [];
+let busy = false;      // one write on the way at a time, as in lesson 22
+let want = null;       // the newest text that is waiting to be sent
+let touchedAt = 0;     // the slider ignores the board for 1.5 s after a touch
+
+if (!navigator.bluetooth) {
+  say('Этот браузер не умеет Bluetooth. Нужен Chrome на Android или компьютере, на iPhone — браузер Bluefy.');
+  document.getElementById('connect').disabled = true;
+}
+
+function say(text) {
+  document.getElementById('msg').textContent = text;
+}
+
+function numbers(dataView) {
+  return new TextDecoder().decode(dataView).trim().split(' ').map(Number);
+}
+
+async function connect() {
+  try {
+    const device = await navigator.bluetooth.requestDevice({
+      filters: [{ namePrefix: 'BLE-' }],
+      optionalServices: [SERVICE],
+    });
+    say('Подключаюсь к ' + device.name + '...');
+    device.addEventListener('gattserverdisconnected', lost);
+    const server = await device.gatt.connect();
+    const service = await server.getPrimaryService(SERVICE);
+    angleChr = await service.getCharacteristic(ANGLE);
+    const limits = numbers(await (await service.getCharacteristic(LIMITS)).readValue());
+    makeSliders(limits);
+    const stateChr = await service.getCharacteristic(STATE);
+    stateChr.addEventListener('characteristicvaluechanged', e => show(numbers(e.target.value)));
+    await stateChr.startNotifications();
+    show(numbers(await stateChr.readValue()));
+    say('Связь с ' + device.name);
+    document.getElementById('connect').hidden = true;
+  } catch (e) {
+    say('Не вышло: ' + e.message);
+  }
+}
+
+function lost() {
+  angleChr = null;
+  busy = false;
+  want = null;
+  say('Связь потеряна. Нажми «Подключить» ещё раз.');
+  document.getElementById('connect').hidden = false;
+  document.getElementById('gate').hidden = true;
+}
+
+// limits = "min max" for every joint: one slider per pair of numbers
+function makeSliders(limits) {
+  const box = document.getElementById('joints');
+  box.innerHTML = '';
+  sliders = [];
+  for (let i = 0; i + 1 < limits.length; i += 2) {
+    const n = i / 2;
+    const div = document.createElement('div');
+    div.className = 'joint';
+    div.innerHTML = '<p>' + (NAMES[n] || 'Сустав ' + (n + 1)) + ': <b id="a' + n + '">?</b>°</p>' +
+      '<input type="range" min="' + limits[i] + '" max="' + limits[i + 1] + '">';
+    box.appendChild(div);
+    const slider = div.querySelector('input');
+    slider.oninput = moved;
+    sliders.push(slider);
+  }
+  document.getElementById('gate').hidden = false;
+}
+
+// state = "angle target" for every joint
+function show(state) {
+  document.getElementById('raw').textContent = 'плата: ' + state.join(' ');
+  for (let n = 0; n < sliders.length && 2 * n + 1 < state.length; n++) {
+    const target = state[2 * n + 1];
+    document.getElementById('a' + n).textContent =
+      state[2 * n] == target ? target : state[2 * n] + ' → ' + target;
+    if (Date.now() - touchedAt > 1500) {
+      sliders[n].value = target;
+    }
+  }
+}
+
+function moved() {
+  touchedAt = Date.now();
+  send();
+}
+
+function moveFirst(where) {
+  touchedAt = Date.now();
+  sliders[0].value = where == 'max' ? sliders[0].max : sliders[0].min;
+  send();
+}
+
+function send() {
+  want = sliders.map(s => s.value).join(' ');
+  pump();
+}
+
+function pump() {
+  if (busy || want === null || !angleChr) {
+    return;
+  }
+  const text = want;
+  want = null;
+  busy = true;
+  angleChr.writeValue(new TextEncoder().encode(text))
+    .catch(e => say('Ошибка записи: ' + e.message))
+    .finally(() => {
+      busy = false;
+      pump();
+    });
+}
+</script>
+</body>
+</html>
