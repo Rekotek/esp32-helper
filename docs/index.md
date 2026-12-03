@@ -28,7 +28,7 @@ features:
     details: Настройки IDE и PlatformIO, шпаргалка API (ШИМ, ADC, I2C, Wi-Fi, ESP-NOW, сон), стиль кода курса.
     link: /arduino/api
   - title: Модули
-    details: OLED, датчик AHT20 + BMP280, матрица 8×8, серво, ультразвук, камера.
+    details: OLED, датчик AHT20 + BMP280, матрица 8×8, серво, ультразвук, пищалка, WS2812, камера.
     link: /modules/
   - title: Скетчи курса
     details: Код всех занятий и игр. Каждый скетч собирается в GitHub Actions на ядре 3.3.12.

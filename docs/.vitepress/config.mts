@@ -80,6 +80,7 @@ export default defineConfig({
             { text: 'Модуль 9: робот-рука', link: '/sketches/m9' },
             { text: 'Модуль 11: данные', link: '/sketches/m11' },
             { text: 'Модуль 12: Bluetooth LE', link: '/sketches/m12' },
+            { text: 'Модуль 13: звук и свет', link: '/sketches/m13' },
             { text: 'Игры', link: '/sketches/games' },
           ],
         },
