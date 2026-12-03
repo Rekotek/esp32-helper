@@ -77,6 +77,7 @@ export default defineConfig({
             { text: 'Модуль 6: ESP-NOW', link: '/sketches/m6' },
             { text: 'Модуль 7: автономность', link: '/sketches/m7' },
             { text: 'Модуль 8: бой в памяти', link: '/sketches/m8' },
+            { text: 'Модуль 9: робот-рука', link: '/sketches/m9' },
             { text: 'Игры', link: '/sketches/games' },
           ],
         },
