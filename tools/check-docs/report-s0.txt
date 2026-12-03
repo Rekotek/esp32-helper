@@ -1,0 +1,434 @@
+==== Рабочий лист. Урок 9 метеостанция на экране.pdf
+  coverage: {'lesson09_shift': 0, 'lesson09_station': 0}
+==== Урок 20. Робот-рука два серво сразу.pdf
+  coverage: {'lesson20_arm': 9, 'lesson20_delay': 0, 'lesson20_key': 12}
+  ? #define HOME_MS 1500 // both joints arrive home together in 1.5 s
+  ? joints[i].stepMs = HOME_MS / distance;
+==== Урок 5. OLED-вольтметр.pdf
+  coverage: {'lesson05_key': 100, 'lesson05_screen': 100, 'lesson05_voltmeter': 100, 'lesson08_scanner': 15}
+==== Урок 3. ШИМ по-новому и АЦП на 12 бит плавный светильник.pdf
+  coverage: {'lesson03_key': 100, 'lesson03_lamp': 100, 'lesson03_pwm_slow': 100}
+==== Урок 1. Знакомство с ESP32-S3 SuperMini первая прошивка и цветной светодиод.pdf
+  coverage: {'lesson01_mix': 100, 'lesson01_rgb': 87, 'lesson01_serial': 100}
+  ? delay(1000); // give the computer time to see the USB port
+  ? setColor(20, 0, 0); // 20 of 255: full brightness is blinding
+  ? // TODO loop()
+==== Рабочий лист. Урок 2 светофор с кнопкой пешехода.pdf
+  coverage: {'lesson02_check': 0, 'lesson02_float': 0, 'lesson02_traffic': 0}
+==== Рабочий лист. Урок 30 ноты и огоньки.pdf
+  coverage: {'lesson30_scale': 0}
+==== Рабочий лист. Урок 19 турнир по радио.pdf
+  coverage: {'lesson19_player': 0}
+==== Урок 33. Детектор движения.pdf
+  coverage: {'lesson33_alarm': 4, 'lesson33_key': 12, 'lesson33_motion': 2, 'lesson33_receiver': 5}
+  ? uint8_t cam; // camera number
+  ? Servo guard;
+  ? const int ZONE_ANGLES[] = {135, 90, 45}; // left, centre, right; swap 135
+  ? // setup()
+  ? guard.setPeriodHertz(50);
+  ? guard.attach(SERVO_PIN, 500, 2400);
+  ? guard.write(90);
+  ? // handleMessage(), after lastZone = incoming.zone;
+  ? if (lastZone < ZONE_NONE) {
+  ? guard.write(ZONE_ANGLES[lastZone]);
+==== Рабочий лист. Урок 34 договор двух плат.pdf
+  coverage: {}
+==== Урок 19. Бой в памяти турнир по радио.pdf
+  coverage: {'lesson18_key': 2, 'lesson19_arbiter': 4, 'lesson19_key': 7, 'lesson19_player': 8}
+  ? "MOV 3, -5 ; guard",
+  ? int myWins = 0;
+  ? // In handleMessage(), the branch for my win:
+  ? myWins++;
+  ? myWins);
+  ? blinkUntil = millis() + 3000;
+  ? // Call blinkWin() at the end of loop()
+  ? // Green blinking for 3 s after a win, then steady green; no delay()
+  ? void blinkWin() {
+  ? if (blinkUntil == 0) {
+  ? if (millis() > blinkUntil) {
+  ? bool on = (millis() / 150) % 2 == 0;
+  ? rgbLedWrite(RGB_PIN, 0, on ? 30 : 0, 0);
+==== Урок 8. I2C-сканер и датчик погоды.pdf
+  coverage: {'lesson08_key': 100, 'lesson08_plot': 100, 'lesson08_scanner': 100, 'lesson08_sensor': 100}
+  ? float oldHumidity = 0;
+  ? unsigned long lastCheck = 0;
+  ? // in loop(), after aht.getEvent():
+  ? float h = humidity.relative_humidity;
+  ? if (millis() - lastCheck >= 10000) {
+  ? lastCheck = millis();
+  ? oldHumidity = h;
+  ? digitalWrite(LED_RED, h - oldHumidity > 5 ? HIGH : LOW);
+==== Рабочий лист. Урок 21 запомни и повтори.pdf
+  coverage: {'lesson21_poses': 0, 'lesson21_record': 0}
+==== Урок 26. Точное время и дневник погоды.pdf
+  coverage: {'lesson26_clock': 0, 'lesson26_key': 3, 'lesson26_log': 0}
+  ? long freeBytes = LittleFS.totalBytes() - LittleFS.usedBytes();
+  ? oled.print(" дней: ");
+  ? oled.print((int)(freeBytes / (32L * 1440)));
+==== Рабочий лист. Урок 13 пейджер.pdf
+  coverage: {'lesson13_hello': 2, 'lesson13_pager': 2}
+  ? if (len != sizeof(Message)) return;
+  ? #define CMD_BLINK ___ #define CMD_SMILE ___ #define
+  ? != ________) return;
+==== Рабочий лист. Урок 33 детектор движения.pdf
+  coverage: {}
+==== Рабочий лист. Урок 16 итоговый проект, сборка.pdf
+  coverage: {'lesson16_selftest': 0}
+==== Урок 30. Ноты и огоньки.pdf
+  coverage: {'lesson30_key': 25, 'lesson30_light': 20, 'lesson30_melody': 16, 'lesson30_pixels': 15, 'lesson30_scale': 7}
+  ? ledcWriteTone(BUZZER_PIN, 262); // C4
+  ? ledcWriteTone(BUZZER_PIN, 0); // silence
+  ? int len; // in eighths
+  ? {NOTE_E4, 2}, {NOTE_E4, 2}, {NOTE_E4, 4}, ...
+  ? nextNote(); // noteStart += noteMs inside
+  ? ledcWriteTone(BUZZER_PIN, 0); // 30 ms of silence at the end of the
+  ? strip.setBrightness(BRIGHTNESS); // 40 of 255, once in
+  ? strip.setPixelColor(i, strip.Color(255, 0, 0)); // only in memory
+  ? strip.setPixelColor(i, strip.ColorHSV(hue)); // hue 0..65535 = full
+  ? strip.show(); // now the strip changes
+  ? // Ode to Joy (L. van Beethoven, 1824)
+  ? {NOTE_E4, 2}, {NOTE_E4, 2}, {NOTE_F4, 2}, {NOTE_G4, 2}, {NOTE_G4, 2},
+  ? {NOTE_F4, 2}, {NOTE_E4, 2}, {NOTE_D4, 2},
+  ? {NOTE_C4, 2}, {NOTE_C4, 2}, {NOTE_D4, 2}, {NOTE_E4, 2}, {NOTE_E4, 3},
+  ? {NOTE_D4, 1}, {NOTE_D4, 4},
+  ? {NOTE_E4, 2}, {NOTE_E4, 2}, {NOTE_F4, 2}, {NOTE_G4, 2}, {NOTE_G4, 2},
+  ? {NOTE_F4, 2}, {NOTE_E4, 2}, {NOTE_D4, 2},
+  ? {NOTE_C4, 2}, {NOTE_C4, 2}, {NOTE_D4, 2}, {NOTE_E4, 2}, {NOTE_D4, 3},
+  ? {NOTE_C4, 1}, {NOTE_C4, 4},
+  ? int top = noteIndex(freq); // -1 for REST: the loop does nothing
+  ? for (int i = 0; i <= top; i++) {
+==== Рабочий лист. Урок 17 доводка и защита.pdf
+  coverage: {}
+  ? #define loop()
+==== Рабочий лист. Урок 15 метеостанция, которая спит.pdf
+  coverage: {'lesson15_battery': 0, 'lesson15_sleep': 0}
+==== Урок 29. Пульт без Wi-Fi.pdf
+  coverage: {'lesson29_key': 20, 'lesson29_remote': 6}
+  ? const device = await navigator.bluetooth.requestDevice({
+  ? filters: [{ namePrefix: 'BLE-' }], optionalServices: [SERVICE] });
+  ? const server = await device.gatt.connect();
+  ? const service = await server.getPrimaryService(SERVICE);
+  ? angleChr = await service.getCharacteristic(ANGLE);
+  ? service.getCharacteristic(LIMITS)).readValue());
+  ? makeSliders(limits);
+  ? const stateChr = await service.getCharacteristic(STATE);
+  ? show(numbers(e.target.value)));
+  ? await stateChr.startNotifications();
+  ? #define PIN_UUID "6c75e5a0-2b8f-4c1e-9d3a-5f0e3c2b1a09"
+  ? #define PIN_CODE "4321"
+  ? volatile bool unlocked = false;
+  ? // in ConnectionCallbacks::onDisconnect(): unlocked = false;
+  ? class PinCallbacks : public BLECharacteristicCallbacks {
+  ? unlocked = c->getValue() == PIN_CODE;
+  ? // AngleCallbacks::onWrite(): if (unlocked && text.length() > 0 &&
+  ? // setup(), before service->start():
+  ? BLECharacteristic::PROPERTY_WRITE);
+  ? pinChr->setCallbacks(new PinCallbacks());
+==== Рабочий лист. Урок 1 новая плата ESP32-S3 SuperMini.pdf
+  coverage: {'lesson01_mix': 0, 'lesson01_serial': 0}
+==== Рабочий лист. Урок 10 метеостанция в телефоне.pdf
+  coverage: {'lesson10_scan': 0, 'lesson10_web': 0}
+  ? handleRoot() page += "<p><a href='________'>Помигать</a></p>";
+  ? server.send(____);
+==== Рабочий лист. Урок 14 горячая картошка.pdf
+  coverage: {'lesson14_ping': 1, 'lesson14_potato': 3}
+==== Урок 6. Матрица 8×8 картинки и анимация.pdf
+  coverage: {'lesson06_key': 100, 'lesson06_matrix': 100, 'lesson06_points': 100}
+  ? {...}, // frame 1
+  ? {...}, // frame 2
+  ? {...} // frame 3
+  ? if (dotRow > 0) dotRow--;
+==== Рабочий лист. Урок 31 повтори мелодию.pdf
+  coverage: {}
+==== Урок 34. Договор двух плат.pdf
+  coverage: {'lesson34_key': 7, 'lesson34_link': 2}
+  ? uint8_t pair; // pair number: letters of other pairs are dropped
+  ? uint8_t kind; // HELLO, EVENT or ACK
+  ? uint8_t seq; // event number; an ACK repeats it
+==== Рабочий лист. Урок 11 шлагбаум на серво.pdf
+  coverage: {'lesson11_barrier': 0, 'lesson11_pulse': 0}
+==== Рабочий лист. Урок 22 рука с телефона.pdf
+  coverage: {'lesson22_remote': 0, 'lesson22_sliders': 0}
+==== Урок 9. Метеостанция на экране.pdf
+  coverage: {'lesson09_key': 100, 'lesson09_shift': 100, 'lesson09_station': 100}
+  ? drawScreen(); // redraw at once, do not wait 2 s
+  ? float minTemp = 100; // any real temperature is lower
+  ? float maxTemp = -100; // any real temperature is higher
+  ? // after readAht():
+  ? minTemp = min(minTemp, tempC);
+  ? maxTemp = max(maxTemp, tempC);
+  ? // in drawScreen(): if (digitalRead(BTN_B) == LOW) show "мин ... макс ..."
+==== Рабочий лист. Урок 4 ночник с тач-кнопкой.pdf
+  coverage: {'lesson04_nightlight': 0, 'lesson04_touch_plot': 0}
+==== Рабочий лист. Урок 36 карточка защиты.pdf
+  coverage: {}
+==== Урок 17. Итоговый проект доводка и защита.pdf
+  coverage: {'lesson16_selftest': 0, 'lesson16_template': 0}
+  ? #define loop()
+==== Рабочий лист. Урок 35 сборка и доводка.pdf
+  coverage: {}
+==== Рабочий лист. Урок 28 плата — BLE-устройство.pdf
+  coverage: {'lesson28_gatt': 0, 'lesson28_hello': 0}
+==== Рабочий лист. Урок 5 OLED-вольтметр.pdf
+  coverage: {'lesson05_screen': 0, 'lesson05_voltmeter': 0}
+==== Урок 28. Плата — BLE-устройство.pdf
+  coverage: {'lesson28_gatt': 12, 'lesson28_hello': 16, 'lesson28_key': 18}
+  ? BLEDevice::init(BLE_NAME); // the name the board shouts
+  ? BLEDevice::getAdvertising()->addServiceUUID(SERVICE_UUID);
+  ? onWrite() ledOn = …; ledChanged = true;
+  ? // setup(): ledcAttach(LED_RED, 5000, 8); instead of pinMode(LED_RED,
+  ? // loop():
+  ? // loop(): a press = the pin went LOW and was HIGH before
+  ? #define TEXT_UUID "6c75e5a0-2b8f-4c1e-9d3a-5f0e3c2b1a08"
+  ? BLECharacteristic *textChr;
+  ? volatile bool textNew = false;
+  ? String message = "";
+  ? class TextCallbacks : public BLECharacteristicCallbacks {
+  ? textNew = true;
+  ? // setup(), before service->start():
+  ? BLECharacteristic::PROPERTY_WRITE);
+  ? textChr->setCallbacks(new TextCallbacks());
+  ? // loop():
+  ? if (textNew) {
+  ? textNew = false;
+  ? message = textChr->getValue().substring(0, 21);
+  ? // drawScreen(): oled.print(message); instead of the LED line
+==== Урок 2. Выводы на 3,3 В светодиоды, кнопки и светофор с кнопкой пешехода.pdf
+  coverage: {'lesson02_check': 100, 'lesson02_float': 100, 'lesson02_traffic': 100, 'lesson02_traffic_key': 100}
+  ? I = \frac{U_{\text{вывода}} - U_{\text{светодиода}}}{R}
+==== Урок 18. Бой в памяти одна плата.pdf
+  coverage: {'lesson18_corewar': 5, 'lesson18_key': 4}
+  ? MOV 0, 1 ; Imp
+  ? ADD #4, 3 ; Dwarf
+  ? #4 ADD #4, 3
+  ? MOV 3, -5 ; Guard
+  ? ADD #8, 4 ; Guarded bomber
+  ? // Cells where a live process stands blink fast, other cells as before
+  ? bool hasProcess(int addr) {
+  ? if (warriors[i].queue[(warriors[i].head + k) % MAX_PROC] == addr) {
+  ? bool fastOn = (millis() / 60) % 2 == 0;
+  ? if (hasProcess(i)) {
+  ? on = fastOn;
+==== Рабочий лист. Урок 27 график на телефоне.pdf
+  coverage: {'lesson27_chart': 0, 'lesson27_csv': 0}
+==== Урок 22. Рука с телефона.pdf
+  coverage: {'lesson22_key': 5, 'lesson22_pca': 6, 'lesson22_remote': 4, 'lesson22_sliders': 6}
+  ? let busy = false; // a request is on the way
+  ? let want = null; // the newest position waiting to be sent
+  ? if (busy || want == null) return;
+  ? let url = want;
+  ? fetch(url).finally(() => { busy = false; onWay--; show(); next(); });
+  ? // Joint: after stepMs
+  ? // handleCmd()
+  ? // HTML, after the second slider:
+  ? // <div id="pad" style="width:280px;height:280px;margin:12px
+  ? auto;background:#E2DED2;border-radius:16px;touch-action:none"></div>
+  ? let pad = document.getElementById('pad');
+  ? pad.onpointermove = e => {
+  ? if (e.pressure == 0) return; // a mouse moving without a click
+  ? let r = pad.getBoundingClientRect();
+  ? let x = (e.clientX - r.left) / r.width; // 0 = left, 1 = right
+  ? let y = (e.clientY - r.top) / r.height; // 0 = top, 1 = bottom
+  ? b.value = Math.round(Number(b.min) + x * (b.max - b.min));
+  ? s.value = Math.round(Number(s.max) - y * (s.max - s.min));
+==== Рабочий лист. Урок 18 бой в памяти.pdf
+  coverage: {'lesson18_corewar': 0}
+==== Урок 13. Пейджер.pdf
+  coverage: {'lesson13_hello': 100, 'lesson13_key': 100, 'lesson13_pager': 100}
+  ? // show the smiley
+  ? #define CMD_TEMP 3
+  ? unsigned long lastTemp = 0;
+  ? // in struct Message, after uint8_t to:
+  ? int16_t value; // temperature * 10, so 23.4 *C travels as 234
+  ? // sendMessage() gets a third parameter: msg.value = value;
+  ? // in setup(): oled.init(8, 9); aht.begin();
+  ? // board with the sensor, in loop():
+  ? if (millis() - lastTemp >= 5000) {
+  ? lastTemp = millis();
+  ? sendMessage(CMD_TEMP, TO_ALL, (int16_t)(temp.temperature * 10));
+  ? // any board, in handleMessage():
+  ? if (incoming.command == CMD_TEMP) {
+  ? oled.print(incoming.from);
+  ? oled.print(incoming.value / 10.0, 1);
+  ? oled.print(" *C");
+==== Урок 10. Метеостанция в телефоне.pdf
+  coverage: {'lesson10_key': 98, 'lesson10_scan': 100, 'lesson10_web': 100}
+  ? server.on("/blink", handleBlink); // in setup()
+  ? page += "<p><a href='/blink'>Помигать</a></p>"; // in handleRoot()
+  ? // ...blink the RGB LED 3 times...
+  ? {"t":22.5,"h":41}
+  ? page += "a{display:inline-block;padding:16px
+  ? 32px;background:#2F6FB0;color:white;border-radius:12px;text-decoration:none}
+  ? </style>";
+  ? server.on("/data", handleData); // in setup()
+  ? void handleData() {
+  ? String json = "{\"t\":" + String(temp.temperature, 1) + ",\"h\":" +
+  ? String(humidity.relative_humidity, 0) + "}";
+  ? server.send(200, "application/json", json);
+  ? // in handleRoot(): <span id='t'></span> and a script
+  ? page += "<p>Температура: <span id='t'>...</span> °C</p>";
+  ? page += "<script>setInterval(function(){fetch('/data').then(r=>r.json())";
+  ? page += ".then(d=>{document.getElementById('t').textContent=d.t;})},2000)
+  ? </script>";
+==== Рабочий лист. Урок 3 ШИМ и плавный светильник.pdf
+  coverage: {'lesson03_lamp': 0, 'lesson03_pwm_slow': 0}
+==== Рабочий лист. Урок 7 игра «Реакция».pdf
+  coverage: {'lesson07_bounce': 0, 'lesson07_reaction': 0}
+==== Рабочий лист. Урок 8 I2C-сканер и датчик погоды.pdf
+  coverage: {'lesson08_plot': 0, 'lesson08_scanner': 0, 'lesson08_sensor': 0}
+==== Рабочий лист. Урок 26 точное время и дневник погоды.pdf
+  coverage: {'lesson26_clock': 0, 'lesson26_log': 0}
+==== Урок 0. Установка Arduino IDE и ядра ESP32 на macOS 27 (Apple Silicon).pdf
+  coverage: {'lesson00_hello': 100}
+  ? void setup() { } void loop() { }
+==== Рабочий лист. Урок 29 пульт без Wi-Fi.pdf
+  coverage: {'lesson29_remote': 0}
+==== Урок 14. Горячая картошка.pdf
+  coverage: {'lesson14_key': 100, 'lesson14_ping': 100, 'lesson14_potato': 100}
+  ? // draw the potato or clear the matrix
+  ? int booms[PLAYERS + 1]; // how many times each board exploded
+  ? // my own explosion, in loop():
+  ? // someone else's, in handleMessage():
+  ? // in struct Message, after uint8_t to:
+  ? int8_t dir; // +1 = forward (1 -> 2), -1 = backward (2 -> 1)
+  ? int direction = 1;
+  ? // in loop(), button B: board 1 starts a game, the holder turns around
+  ? direction = -direction;
+  ? } else if (MY_ID == 1) {
+  ? // in passPotato():
+  ? int next = MY_ID + direction;
+  ? next = 1;
+  ? if (next < 1) {
+  ? next = PLAYERS;
+  ? // and sendMessage() also fills msg.dir = direction;
+  ? // in handleMessage(), when CMD_PASS is for me:
+  ? direction = incoming.dir;
+==== Рабочий лист. Урок 32 камера.pdf
+  coverage: {}
+==== Урок 27. График на телефоне.pdf
+  coverage: {'lesson26_log': 0, 'lesson27_chart': 2, 'lesson27_csv': 0, 'lesson27_key': 7}
+  ? let last = rows[rows.length - 1];
+  ? let past = rows.find(r => r[0] >= last[0] - 3 * 3600 * 1000); // the first
+  ? let change = last[3] - past[3];
+  ? let arrow = change > 0.5 ? '↑' : (change < -0.5 ? '↓' : '→');
+  ? change.toFixed(1) + ' мм ' + arrow;
+==== Урок 12. Серво с телефона.pdf
+  coverage: {'lesson12_key': 100, 'lesson12_requests': 100, 'lesson12_servo_web': 100}
+  ? server.on("/open", handleOpen); // in setup()
+  ? target = OPEN; // only the goal
+  ? // one step of 1 degree, as in lesson 11
+  ? declared in this scope setup() handleRoot();
+  ? unsigned long lastRead = 0;
+  ? // in setup(), after oled.init(8, 9):
+  ? // in loop():
+  ? if (millis() - lastRead > 2000) {
+  ? lastRead = millis();
+  ? int t10 = constrain((int)(temp.temperature * 10), 150, 350); // 15.0..35.0
+  ? moveTo(map(t10, 150, 350, 180, 0)); // warmer = needle further right
+  ? text/plain; charset=utf-8 /favicon.ico
+==== Урок 11. Шлагбаум на серво.pdf
+  coverage: {'lesson11_barrier': 100, 'lesson11_key': 100, 'lesson11_pulse': 100}
+  ? // in setup(): remember the classroom light
+  ? darkLevel = analogRead(LDR) / 2; // a hand makes it at least 2 times darker
+  ? // called from loop()
+  ? carSeenAt = millis(); // the car is still here
+  ? bool wasDark = false;
+  ? // in setup(): oled.init(8, 9); showCars();
+  ? // in checkCar():
+  ? bool dark = analogRead(LDR) < darkLevel;
+  ? if (dark && !wasDark) {
+  ? showCars();
+  ? wasDark = dark;
+  ? void showCars() {
+  ? oled.print("Машин: ");
+  ? oled.print(cars);
+==== Урок 21. Запомни и повтори.pdf
+  coverage: {'lesson21_key': 12, 'lesson21_poses': 12, 'lesson21_record': 10}
+  ? Preferences prefs; // poses live in flash and survive power off
+  ? // at the end of setup()
+  ? prefs.begin("arm", false);
+  ? poseCount = prefs.getBytes("poses", poses, sizeof(poses)) / sizeof(Pose);
+  ? Serial.printf("Из памяти: %d поз\n", poseCount);
+  ? // hold A: after poseCount = 0;
+  ? prefs.remove("poses");
+  ? // rememberPose(): after poseCount++;
+  ? prefs.putBytes("poses", poses, poseCount * sizeof(Pose));
+==== Урок 35. Сборка и доводка проекта пары.pdf
+  coverage: {'lesson16_selftest': 0, 'lesson33_alarm': 0, 'lesson33_key': 0, 'lesson35_gate': 0, 'lesson35_template': 0}
+  ? #define EV_… #define VERSION
+==== Урок 32. Камера фото и видео на телефон.pdf
+  coverage: {'lesson32_check': 2, 'lesson32_key': 7, 'lesson32_photo': 7}
+  ? if (url) URL.revokeObjectURL(url); // free the previous picture
+  ? next(); // the next frame only after this one has arrived
+  ? #define GALLERY 5
+  ? uint8_t* photos[GALLERY]; // JPEG files in PSRAM, nullptr = empty place
+  ? size_t photoSizes[GALLERY];
+  ? int nextPhoto = 0;
+  ? void handleSave() {
+  ? free(photos[nextPhoto]); // free(nullptr) does nothing
+  ? photos[nextPhoto] = (uint8_t*)ps_malloc(fb->len);
+  ? if (photos[nextPhoto]) {
+  ? memcpy(photos[nextPhoto], fb->buf, fb->len);
+  ? photoSizes[nextPhoto] = fb->len;
+  ? nextPhoto = (nextPhoto + 1) % GALLERY;
+  ? // /photo?n=0..4
+  ? void handlePhoto() {
+  ? int n = server.arg("n").toInt();
+  ? if (n < 0 || n >= GALLERY || !photos[n]) {
+  ? server.send(404, "text/plain", "пусто");
+  ? server.send_P(200, "image/jpeg", (const char*)photos[n], photoSizes[n]);
+  ? function save() {
+  ? fetch('/save').then(() => {
+  ? let html = '';
+  ? for (let n = 0; n < 5; n++) html += '<img src="/photo?n=' + n + '&t=' +
+  ? Date.now() + '" style="width:19%;min-height:0">';
+  ? gallery.innerHTML = html;
+==== Рабочий лист. Урок 6 матрица 8×8.pdf
+  coverage: {'lesson06_matrix': 0, 'lesson06_points': 0}
+==== Рабочий лист. Урок 12 серво с телефона.pdf
+  coverage: {'lesson12_requests': 0, 'lesson12_servo_web': 3}
+  ? "____"); server.send(____);
+==== Урок 15. Метеостанция, которая спит.pdf
+  coverage: {'lesson15_battery': 100, 'lesson15_key': 100, 'lesson15_sleep': 100, 'lesson16_selftest': 10}
+  ? #define HISTORY 10
+  ? RTC_DATA_ATTR float history[HISTORY]; // survives deep sleep like wakeCount
+  ? // in showData(), after aht.getEvent():
+  ? history[(wakeCount - 1) % HISTORY] = temp.temperature;
+  ? if (wakeCount % HISTORY == 0) {
+  ? float sum = 0;
+  ? for (int i = 0; i < HISTORY; i++) {
+  ? sum += history[i];
+  ? oled.setCursorXY(0, 22);
+  ? oled.print("Среднее: ");
+  ? oled.print(sum / HISTORY, 1);
+  ? oled.print("*C");
+==== Урок 36. Защита проектов пар.pdf
+  coverage: {'lesson33_key': 0}
+==== Урок 4. Ночник с тач-кнопкой и фоторезистором.pdf
+  coverage: {'lesson04_key': 100, 'lesson04_nightlight': 100}
+  ? loop() showLamp(brightness);
+  ? int limit = analogRead(POT); // the knob sets how dark the room must be
+  ? showLamp(light < limit ? brightness : 0);
+==== Урок 16. Итоговый проект сборка.pdf
+  coverage: {'lesson16_selftest': 100, 'lesson16_template': 100}
+  ? #define onButton…() drawScreen()
+  ? #define куска
+==== Рабочий лист. Урок 20 два серво сразу.pdf
+  coverage: {}
+==== Урок 31. Повтори мелодию.pdf
+  coverage: {'lesson31_key': 22, 'lesson31_simon': 19}
+  ? drawStrip(); // builds the frame; show() only if it differs from the last
+  ? #define SPEEDUP_MS 25
+  ? // nextRound(), after length++
+  ? // playSequence()
+  ? // setup()
+  ? // finish()
+  ? int player = 1; // whose turn: 1 or 2
+  ? startTurn();
+  ? void startTurn() {
+  ? if (inputIndex == length) { // all repeated: this press adds the new note
+  ? sequence[length] = selected;
+  ? player = 3 - player;
+  ? = true; finish(); startTurn() "Игрок " +
+==== Урок 7. Игра «Реакция».pdf
+  coverage: {'lesson07_bounce': 100, 'lesson07_key': 100, 'lesson07_reaction': 100}
