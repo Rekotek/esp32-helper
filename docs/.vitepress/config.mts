@@ -82,6 +82,7 @@ export default defineConfig({
             { text: 'Модуль 12: Bluetooth LE', link: '/sketches/m12' },
             { text: 'Модуль 13: звук и свет', link: '/sketches/m13' },
             { text: 'Модуль 14: камера', link: '/sketches/m14' },
+            { text: 'Модуль 15: итоговый проект 2', link: '/sketches/m15' },
             { text: 'Игры', link: '/sketches/games' },
           ],
         },
