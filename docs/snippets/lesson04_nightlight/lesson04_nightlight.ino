@@ -28,7 +28,7 @@ void loop() {
   } else {
     ledcWrite(LED_YELLOW, 0);
   }
-  Serial.printf("свет=%d тач=%u\n", light, touchRead(TOUCH));
+  Serial.printf("свет=%d тач=%lu\n", light, touchRead(TOUCH));
   delay(50);
 }
 
