@@ -7,6 +7,9 @@
 #define RADIO_CHANNEL 1  // must be the same on all boards
 #define BTN_A 43
 #define BTN_B 44
+#define CS_PIN 10
+#define DATA_PIN 11
+#define CLK_PIN 12
 #define POT_PIN 1
 #define RGB_PIN 48
 #define CMD_BLINK 1
@@ -15,7 +18,7 @@
 #define SMILE_MS 2000
 uint8_t broadcastAddr[6] = {0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF};
 
-MD_MAX72XX mx(MD_MAX72XX::GENERIC_HW, 11, 12, 10, 1);  // DIN, CLK, CS
+MD_MAX72XX mx(MD_MAX72XX::GENERIC_HW, DATA_PIN, CLK_PIN, CS_PIN, 1);
 
 // Colour of each board: [number][R, G, B], number 0 (everyone) is dim white
 int colors[5][3] = {{8, 8, 8}, {30, 0, 0}, {0, 30, 0}, {0, 0, 30}, {30, 20, 0}};

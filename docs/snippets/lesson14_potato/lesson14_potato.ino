@@ -7,11 +7,14 @@
 #define PLAYERS 4
 #define BTN_A 43
 #define BTN_B 44
+#define CS_PIN 10
+#define DATA_PIN 11
+#define CLK_PIN 12
 #define CMD_PASS 1
 #define CMD_BOOM 2
 uint8_t broadcastAddr[6] = {0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF};
 
-MD_MAX72XX mx(MD_MAX72XX::GENERIC_HW, 11, 12, 10, 1);  // DIN, CLK, CS
+MD_MAX72XX mx(MD_MAX72XX::GENERIC_HW, DATA_PIN, CLK_PIN, CS_PIN, 1);
 
 byte potato[8] = {
   0b00011000, 0b00111100, 0b01111110, 0b11111111,

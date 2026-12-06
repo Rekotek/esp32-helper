@@ -32,6 +32,7 @@ function send(v) {
 
 void setup() {
   Serial.begin(115200);
+  delay(1000);
   arm.setPeriodHertz(50);
   arm.attach(SERVO_PIN, 500, 2400);
   arm.write(90);

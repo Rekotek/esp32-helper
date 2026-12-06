@@ -47,6 +47,7 @@ function send(v) {
 
 void setup() {
   Serial.begin(115200);
+  delay(1000);
   oled.init(8, 9);
   arm.setPeriodHertz(50);
   arm.attach(SERVO_PIN, 500, 2400);
