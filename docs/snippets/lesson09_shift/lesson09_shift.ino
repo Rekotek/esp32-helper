@@ -25,7 +25,8 @@ void loop() {
 
 // Knob position 0..99
 int readKnob() {
-  int mv = constrain(analogReadMilliVolts(POT), 0, 3000);
+  int mv = analogReadMilliVolts(POT);  // read once: constrain() is a macro
+  mv = constrain(mv, 0, 3000);
   return map(mv, 0, 3000, 0, 99);
 }
 
