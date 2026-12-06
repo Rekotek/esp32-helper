@@ -160,7 +160,7 @@ void onReceive(const esp_now_recv_info_t* info, const uint8_t* data, int len) {
 void drawPicture(byte picture[8]) {
   for (int row = 0; row < 8; row++) {
     for (int col = 0; col < 8; col++) {
-      mx.setPoint(row, col, bitRead(picture[row], 7 - col));
+      mx.setPoint(row, col, bitRead(picture[row], col));
     }
   }
 }

@@ -6,11 +6,14 @@
 
 #define BTN_A 43
 #define BTN_B 44
+#define CS_PIN 10
+#define DATA_PIN 11
+#define CLK_PIN 12
 #define RGB_PIN 48
 #define GOAL 50
 
 GyverOLED<SSD1306_128x32, OLED_BUFFER> oled;
-MD_MAX72XX mx(MD_MAX72XX::GENERIC_HW, 11, 12, 10, 1);  // DIN, CLK, CS
+MD_MAX72XX mx(MD_MAX72XX::GENERIC_HW, DATA_PIN, CLK_PIN, CS_PIN, 1);
 
 // Dice faces 1..6, [0] is not used
 byte faces[7][8] = {
@@ -149,7 +152,7 @@ void showWinner() {
 void drawPicture(byte picture[8]) {
   for (int row = 0; row < 8; row++) {
     for (int col = 0; col < 8; col++) {
-      mx.setPoint(row, col, bitRead(picture[row], 7 - col));
+      mx.setPoint(row, col, bitRead(picture[row], col));
     }
   }
 }

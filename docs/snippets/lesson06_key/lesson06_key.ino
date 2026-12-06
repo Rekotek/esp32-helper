@@ -57,7 +57,8 @@ void loop() {
     if (b && !wasB && dotRow < 7) {
       dotRow++;
     }
-    int dotCol = map(analogRead(POT), 0, 4096, 0, 8);  // 0..7, every column gets an equal part of the knob
+    // 0..7, every column gets an equal part of the knob; column 0 is on the right
+    int dotCol = 7 - map(analogRead(POT), 0, 4096, 0, 8);
     mx.clear();
     mx.setPoint(dotRow, dotCol, true);
   } else if (millis() - lastFrame > FRAME_MS) {
@@ -76,7 +77,7 @@ void loop() {
 void drawPicture(byte picture[8]) {
   for (int row = 0; row < 8; row++) {
     for (int col = 0; col < 8; col++) {
-      mx.setPoint(row, col, bitRead(picture[row], 7 - col));
+      mx.setPoint(row, col, bitRead(picture[row], col));
     }
   }
 }

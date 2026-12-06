@@ -51,11 +51,11 @@ void loop() {
   }
 }
 
-// Copies an array of 8 bytes to the matrix, highest bit = left column
+// Copies an array of 8 bytes to the matrix. MD_MAX72XX counts columns from the right, like bits in a byte
 void drawPicture(byte picture[8]) {
   for (int row = 0; row < 8; row++) {
     for (int col = 0; col < 8; col++) {
-      bool on = bitRead(picture[row], 7 - col);
+      bool on = bitRead(picture[row], col);
       mx.setPoint(row, col, on);
     }
   }

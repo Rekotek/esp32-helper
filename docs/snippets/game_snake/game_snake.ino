@@ -5,15 +5,18 @@
 
 #define BTN_A 43
 #define BTN_B 44
+#define CS_PIN 10
+#define DATA_PIN 11
+#define CLK_PIN 12
 #define MAX_LEN 64
 #define START_MS 450
 #define MIN_MS 150
 
 GyverOLED<SSD1306_128x32, OLED_BUFFER> oled;
-MD_MAX72XX mx(MD_MAX72XX::GENERIC_HW, 11, 12, 10, 1);  // DIN, CLK, CS
+MD_MAX72XX mx(MD_MAX72XX::GENERIC_HW, DATA_PIN, CLK_PIN, CS_PIN, 1);
 
-// Directions: 0 up, 1 right, 2 down, 3 left
-int dx[4] = {0, 1, 0, -1};
+// Directions: 0 up, 1 right, 2 down, 3 left. Column 0 is on the right, so "right" is x - 1
+int dx[4] = {0, -1, 0, 1};
 int dy[4] = {-1, 0, 1, 0};
 
 int snakeX[MAX_LEN];
@@ -63,7 +66,7 @@ void loop() {
 void startGame() {
   len = 3;
   for (int i = 0; i < len; i++) {
-    snakeX[i] = 3 - i;
+    snakeX[i] = 4 + i;  // head at column 4, the body to its left
     snakeY[i] = 4;
   }
   dir = 1;
@@ -116,10 +119,12 @@ bool isSnake(int x, int y) {
 }
 
 void placeFood() {
-  do {
+  foodX = random(0, 8);
+  foodY = random(0, 8);
+  while (isSnake(foodX, foodY)) {
     foodX = random(0, 8);
     foodY = random(0, 8);
-  } while (isSnake(foodX, foodY));
+  }
 }
 
 void draw() {

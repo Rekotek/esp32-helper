@@ -5,14 +5,17 @@
 
 #define POT 1
 #define BTN_A 43
+#define CS_PIN 10
+#define DATA_PIN 11
+#define CLK_PIN 12
 #define LIVES 3
 #define START_MS 400
 #define MIN_MS 80
 
 GyverOLED<SSD1306_128x32, OLED_BUFFER> oled;
-MD_MAX72XX mx(MD_MAX72XX::GENERIC_HW, 11, 12, 10, 1);  // DIN, CLK, CS
+MD_MAX72XX mx(MD_MAX72XX::GENERIC_HW, DATA_PIN, CLK_PIN, CS_PIN, 1);
 
-int paddle = 3;  // left column of the 2-pixel paddle on the bottom row
+int paddle = 3;  // right column of the 2-pixel paddle on the bottom row (column 0 is on the right)
 int dropCol = 0;
 int dropRow = 0;
 int score = 0;
@@ -37,7 +40,7 @@ void loop() {
     }
     return;
   }
-  paddle = map(analogRead(POT), 0, 4095, 0, 6);
+  paddle = 6 - map(analogRead(POT), 0, 4096, 0, 7);  // column 0 is on the right
   if (millis() - lastFall > fallMs) {
     lastFall = millis();
     dropRow++;
