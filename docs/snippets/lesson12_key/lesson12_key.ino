@@ -19,7 +19,7 @@ int angle = CLOSED;
 int target = CLOSED;
 unsigned long lastStep = 0;
 
-// Declare the functions in advance: the raw strings below stop the IDE from doing it
+// Declared up front only as a list of the page handlers: the IDE would add them itself
 void handleRoot();
 void handleSet();
 void handleOpen();
