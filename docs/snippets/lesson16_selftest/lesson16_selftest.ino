@@ -11,6 +11,9 @@
 #define LED_RED 5
 #define LED_YELLOW 6
 #define LED_GREEN 7
+#define CS_PIN 10
+#define DATA_PIN 11
+#define CLK_PIN 12
 #define SERVO_PIN 13
 #define BTN_A 43
 #define BTN_B 44
@@ -19,7 +22,7 @@
 #define REPORT_EVERY 1000
 
 GyverOLED<SSD1306_128x32, OLED_BUFFER> oled;
-MD_MAX72XX mx(MD_MAX72XX::GENERIC_HW, 11, 12, 10, 1);  // DIN, CLK, CS
+MD_MAX72XX mx(MD_MAX72XX::GENERIC_HW, DATA_PIN, CLK_PIN, CS_PIN, 1);
 Servo servo;
 
 int ledPins[3] = {LED_RED, LED_YELLOW, LED_GREEN};
@@ -49,7 +52,8 @@ void setup() {
   mx.begin();
   mx.control(MD_MAX72XX::INTENSITY, 1);
   if (TEST_SERVO) {
-    servo.attach(SERVO_PIN);
+    servo.setPeriodHertz(50);
+    servo.attach(SERVO_PIN, 500, 2400);  // pulse 500..2400 us = 0..180 degrees
   }
 }
 

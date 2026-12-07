@@ -7,7 +7,7 @@
 #define BTN_B 44
 #define BATTERY_PIN 4
 #define BATTERY_FULL_MV 4200
-#define BATTERY_EMPTY_MV 3300
+#define BATTERY_EMPTY_MV 3300  // replace with the "0 %" measured before lesson 15
 #define TICK_MS 200           // how often onTick() runs
 
 #define STATE_IDLE 0
