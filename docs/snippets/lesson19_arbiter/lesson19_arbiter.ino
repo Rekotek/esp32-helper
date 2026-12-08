@@ -76,7 +76,7 @@ int speed = 20;  // cycles per second
 unsigned long lastTick = 0;
 unsigned long budget = 0;
 
-// Declare the functions in advance: the raw string below stops the IDE from doing it
+// Declared up front only as a list of the page handlers: the IDE would add them itself
 void handleRoot();
 void handleState();
 void handleCmd();
@@ -119,7 +119,7 @@ async function tick() {
       g.fillStyle = '#fff';
       for (const p of w.q) g.fillRect((p % W) * S + 6, Math.floor(p / W) * S + 6, S - 13, S - 13);
       rows += '<tr><td><span class="sw" style="background:' + COL[w.id] + '"></span> ' + w.id + '</td><td>' +
-        w.name + '</td><td>' + w.len + ' команд</td><td>' + (w.in ? 'процессов: ' + w.proc : 'ждёт боя') + '</td></tr>';
+        w.name + '</td><td>' + 'команд: ' + w.len + '</td><td>' + (w.in ? 'процессов: ' + w.proc : 'ждёт боя') + '</td></tr>';
     }
     document.getElementById('t').innerHTML = rows;
     let s = 'Бой ' + d.battle + ', цикл ' + d.cycle + ' из ' + d.max + (d.run ? ' ▶' : ' ⏸');

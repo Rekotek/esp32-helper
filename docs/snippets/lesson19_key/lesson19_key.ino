@@ -157,7 +157,7 @@ void chooseWarrior() {
   rgbLedWrite(RGB_PIN, 0, 0, 0);
   if (compiled) {
     char line[48];
-    snprintf(line, sizeof(line), "%d команд. A - в бой", myWarrior.len);
+    snprintf(line, sizeof(line), "Команд: %d. A - в бой", myWarrior.len);
     showText(myName, line);
   }
 }

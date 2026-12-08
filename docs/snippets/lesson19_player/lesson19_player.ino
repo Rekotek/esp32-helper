@@ -76,7 +76,7 @@ void setup() {
   compiled = compileWarrior();
   if (compiled) {
     char line[48];
-    snprintf(line, sizeof(line), "%d команд", myWarrior.len);
+    snprintf(line, sizeof(line), "Команд: %d", myWarrior.len);
     showText(MY_NAME, line);
   }
 }
