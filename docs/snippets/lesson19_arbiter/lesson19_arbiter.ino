@@ -135,6 +135,7 @@ tick();
 
 void setup() {
   Serial.begin(115200);
+  delay(1000);
   WiFi.mode(WIFI_AP_STA);  // access point for the browser and ESP-NOW at the same time
   WiFi.softAP(AP_NAME, AP_PASS, 1);
   if (esp_now_init() != ESP_OK) {

@@ -37,7 +37,7 @@ unsigned long secondStart = 0;
 bool screenDirty = true;
 unsigned long lastScreen = 0;
 
-// Declare the functions in advance: the raw string below stops the IDE from doing it
+// Declared up front only as a list of the page handlers: the IDE would add them itself
 void handleRoot();
 void handleSet();
 void setTarget(int i, int a);
@@ -78,6 +78,7 @@ function show() {
 
 void setup() {
   Serial.begin(115200);
+  delay(1000);
   oled.init(8, 9);
   Wire.setClock(400000);
   for (int i = 0; i < JOINTS; i++) {
