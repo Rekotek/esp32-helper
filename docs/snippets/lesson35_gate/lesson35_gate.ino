@@ -18,7 +18,7 @@
 #define SERVO_PIN 13
 #define STRIP_PIN 12
 #define BUZZER_PIN 10
-#define BUZZER_CHANNEL 6    // far from the channel the servo takes
+#define BUZZER_CHANNEL 6    // own LEDC channel: on the S3 ESP32Servo uses MCPWM, LEDC from channel 0 only as a fallback
 #define RGB_PIN 48
 
 #define ANGLE_CLOSED 0

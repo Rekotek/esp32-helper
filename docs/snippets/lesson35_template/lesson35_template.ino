@@ -16,10 +16,10 @@
 #define POT_PIN 1
 #define BATTERY_PIN 4
 #define BUZZER_PIN 10
-#define BUZZER_CHANNEL 6    // far from the channels a servo takes
+#define BUZZER_CHANNEL 6    // own LEDC channel: on the S3 ESP32Servo uses MCPWM, LEDC from channel 0 only as a fallback
 #define RGB_PIN 48
 #define BATTERY_FULL_MV 4200
-#define BATTERY_EMPTY_MV 3300
+#define BATTERY_EMPTY_MV 3300  // replace with the "0 %" measured before lesson 15
 
 #define TICK_MS 200
 #define HELLO_MS 1000
