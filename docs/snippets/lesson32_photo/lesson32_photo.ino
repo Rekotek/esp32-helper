@@ -24,7 +24,7 @@
 
 WebServer server(80);
 
-// Declare the functions in advance: the raw string below stops the IDE from doing it
+// Declared up front only as a list of the page handlers: the IDE would add them itself
 bool initCamera();
 void handleRoot();
 void handleJpg();

@@ -27,19 +27,19 @@ void setup() {
   Serial.begin(115200);
   delay(1000);
   Serial.println("Проверка CAM-платы");
-  Serial.printf("Обычная память: %u КБ\n", ESP.getHeapSize() / 1024);
+  Serial.printf("Обычная память: %lu КБ\n", (unsigned long)(ESP.getHeapSize() / 1024));
   if (!psramFound()) {
     Serial.println("PSRAM не найдена! Tools -> PSRAM: OPI PSRAM");
     return;
   }
-  Serial.printf("PSRAM: %u КБ\n", ESP.getPsramSize() / 1024);
+  Serial.printf("PSRAM: %lu КБ\n", (unsigned long)(ESP.getPsramSize() / 1024));
   cameraOk = initCamera();
   if (!cameraOk) {
     return;
   }
   sensor_t* s = esp_camera_sensor_get();
   Serial.printf("Камера: %s (код 0x%X)\n", sensorName(s->id.PID), s->id.PID);
-  Serial.printf("PSRAM свободно: %u КБ\n", ESP.getFreePsram() / 1024);
+  Serial.printf("PSRAM свободно: %lu КБ\n", (unsigned long)(ESP.getFreePsram() / 1024));
   Serial.println("Закрой объектив пальцем и посмотри на размер снимка");
 }
 
