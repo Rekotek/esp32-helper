@@ -42,6 +42,7 @@ unsigned long lastDraw = 0;
 
 void setup() {
   Serial.begin(115200);
+  delay(1000);
   pinMode(BTN_A, INPUT_PULLUP);
   pinMode(BTN_B, INPUT_PULLUP);
   oled.init(8, 9);

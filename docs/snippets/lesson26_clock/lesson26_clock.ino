@@ -14,6 +14,7 @@ unsigned long lastDraw = 0;
 
 void setup() {
   Serial.begin(115200);
+  delay(1000);
   oled.init(8, 9);
   WiFi.mode(WIFI_STA);
   WiFi.begin(WIFI_NAME, WIFI_PASS);

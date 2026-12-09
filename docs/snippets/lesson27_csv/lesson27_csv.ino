@@ -28,7 +28,7 @@ int lastMin = -1;
 int records = 0;
 unsigned long lastDraw = 0;
 
-// Declare the functions in advance: the raw string below stops the IDE from doing it
+// Declared up front only as a list of the page handlers: the IDE would add them itself
 void handleRoot();
 void handleLog();
 
@@ -61,6 +61,7 @@ fetch('/log.csv').then(r => r.text()).then(text => {
 
 void setup() {
   Serial.begin(115200);
+  delay(1000);
   oled.init(8, 9);
   aht.begin();
   if (!bmp.begin(0x77)) {
