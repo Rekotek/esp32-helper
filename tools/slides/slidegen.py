@@ -7,7 +7,7 @@ def code(lines):
         e=html.escape(l)
         if '//' in l: i=e.index('//'); e=e[:i]+'<span class="cm">'+e[i:]+'</span>'
         n=len(l)-len(l.lstrip(' ')); e='&nbsp;'*n+e.lstrip(' ')  # Slides drops leading spaces
-        out.append(f'<p class="ln">{e if e else " "}</p>')
+        out.append(f'<p class="ln">{e if e else "&nbsp;"}</p>')
     return '<div class="code">'+''.join(out)+'</div>'
 def cover(num,title_html,sub):
     return ('dark',f'''<div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:40px">
