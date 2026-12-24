@@ -78,6 +78,7 @@ export default defineConfig({
             { text: 'Модуль 7: автономность', link: '/sketches/m7' },
             { text: 'Модуль 8: бой в памяти', link: '/sketches/m8' },
             { text: 'Модуль 9: робот-рука', link: '/sketches/m9' },
+            { text: 'Модуль 10: машинка', link: '/sketches/m10' },
             { text: 'Модуль 11: данные', link: '/sketches/m11' },
             { text: 'Модуль 12: Bluetooth LE', link: '/sketches/m12' },
             { text: 'Модуль 13: звук и свет', link: '/sketches/m13' },
