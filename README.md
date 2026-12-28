@@ -1,45 +1,60 @@
-# ESP32 под рукой
+# ESP32 at hand
 
-Справочник по ESP32-S3 SuperMini для учеников курса «ESP32-S3 SuperMini на практике». Сайт на [VitePress](https://vitepress.dev), публикуется на Vercel. Устроен так же, как [fpga-helper](https://github.com/Rekotek/fpga-helper).
+[Русская версия](README.ru.md)
 
-## Структура
+A handbook for my students who move from Arduino to a more powerful board, the ESP32-S3 SuperMini: with Wi-Fi, Bluetooth and much more memory.
+
+**[Open the handbook](https://esp32-helper.vercel.app)** (in Russian)
+
+![A page of the handbook: an interactive pin map of the board with one pin selected](.github/images/pinout.png)
+
+*The pin map. Green pins are free to use, yellow ones need care. The student clicks a pin and sees what it can do.*
+
+## Why I made it
+
+I teach electronics and Arduino programming to children. For the students who have outgrown the Arduino Uno, I am preparing a next stage with the ESP32. The board is small and cheap, but it is less forgiving: it works at 3.3 volts, and some pins are already taken or behave in a special way.
+
+This handbook keeps everything for the course in one place: how to connect a part, which pin to choose, and what to do when something does not work.
+
+## What the students will build
+
+The course goes from a first light to projects made in pairs:
+
+- a traffic light, a night lamp and games on an LED matrix
+- a weather station with its own web page
+- a "hot potato" game for four boards that talk by radio
+- a robot arm that remembers its movements
+- a car driven from a phone, which brakes in front of a wall
+- a motion detector with a second board that has a camera
+
+At the end of each part, the students will present their own project.
+
+## What is inside
+
+- **An interactive pin map** for three ESP32-S3 boards
+- **More than 100 sketches** for the lessons and games; every one is compiled automatically when the code changes
+- **How to connect the parts:** screen, sensors, servo, sound, camera, battery
+- **Errors in plain language:** what you see, why it happens, what to do
+- **A course map** with the topic and the result of each lesson
+
+## More teaching tools
+
+- [FPGA at hand](https://github.com/Rekotek/fpga-helper): the same kind of handbook for the FPGA course
+- [Circuit editor](https://github.com/Rekotek/circuit-editor): large, clear circuit cards for children to read, print and draw
+- [LED Matrix 8×8 Editor](https://github.com/Rekotek/led-matrix-editor): draw a picture, get the code for an Arduino LED matrix
+- [FPGA SIM](https://github.com/Rekotek/fpga-sim): FPGA boards simulated in the browser
+
+## For developers
+
+The site is made with [VitePress](https://vitepress.dev).
 
 ```
-docs/
-  index.md         главная
-  start/           с чего начать: установка на macOS 27, карта курса
-  board/           платы, интерактивная распиновка, правило 3,3 В, питание и калькуляторы
-  arduino/         настройка IDE и PlatformIO, шпаргалка API ядра 3.x, стиль кода
-  modules/         подключение модулей курса, камера N16R8
-  sketches/        скетчи занятий и игр (код подключается из docs/snippets)
-  help/            симптом → причина → решение
-  snippets/        скетчи .ino; страницы вставляют их через <<< @/snippets/...
-  public/          favicon
-test/compile.sh    собирает все скетчи arduino-cli
-.github/workflows  GitHub Actions: сборка скетчей на каждый push в docs/snippets
-```
-
-Код на страницах скетчей не копируется руками: он вставляется из `docs/snippets/<имя>/<имя>.ino`. Поменяли скетч — поменялся сайт, а GitHub Actions проверил, что он собирается.
-
-## Локально
-
-```sh
 npm install
-npm run docs:dev        # http://localhost:5173
-npm run docs:build      # собрать в docs/.vitepress/dist
-npm run test:sketches   # собрать все скетчи: нужен arduino-cli с ядром esp32 3.3.12 и библиотеками курса
+npm run docs:dev
 ```
 
-## Публикация на Vercel
+The structure of the project and the checks are described in [`README.ru.md`](README.ru.md) (in Russian).
 
-1. На vercel.com: **Add New → Project → Import** этот репозиторий.
-2. Настройки подхватятся из `vercel.json` (Build: `npm run docs:build`, Output: `docs/.vitepress/dist`). Нажать **Deploy**.
+## License
 
-Дальше каждый `git push` в основную ветку пересобирает сайт сам.
-
-## Как добавлять материал
-
-- Новый скетч: папка `docs/snippets/<имя>/` с файлом `<имя>.ino` (имя папки и файла совпадают — так требует arduino-cli), вставка на страницу через `<<< @/snippets/<имя>/<имя>.ino{cpp}`.
-- Новая ошибка: строка в `docs/help/errors.md`.
-- Новая страница: файл `.md` в папке раздела и пункт в `sidebar` этого раздела в `docs/.vitepress/config.mts`.
-- Данные распиновки: `docs/.vitepress/theme/boards.js`.
+MIT, see [`LICENSE`](LICENSE).
